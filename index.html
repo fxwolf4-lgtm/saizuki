@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KMNBKFV3');</script>
+  <!-- End Google Tag Manager -->
 
   <title>SAIZUKI TSUKUSHI Official Website | 彩月つくし</title>
   <meta name="description" content="彩月つくし（さいづきつくし）オフィシャルウェブサイト。元宝塚歌劇団雪組。女優・タレントとして舞台・映像・MC・講演など幅広く活動中。出演依頼はこちら。">
@@ -18,9 +25,6 @@
 
   <link rel="canonical" href="https://www.saizuki.com/">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <link rel="alternate" hreflang="ja" href="https://www.saizuki.com/">
-  <link rel="alternate" hreflang="en" href="https://www.saizuki.com/en/">
-  <link rel="alternate" hreflang="x-default" href="https://www.saizuki.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="theme-color" content="#0a0a0a">
@@ -41,7 +45,8 @@
     },
     "sameAs": [
       "https://www.instagram.com/iii_tsukushi_iii/",
-      "https://x.com/ii_tsukushi_ii"
+      "https://x.com/ii_tsukushi_ii",
+      "https://note.com/ii_tsukushi_ii"
     ],
     "birthPlace": {
       "@type": "Place",
@@ -222,6 +227,10 @@
       transition: opacity 0.3s;
     }
     .news-item:hover { opacity: 0.7; }
+    a.news-item { text-decoration: none; color: inherit; cursor: pointer; }
+    a.section-title-link { text-decoration: none; color: inherit; display: inline-block; }
+    a.section-title-link:hover .section-title { color: var(--accent); }
+    .section-title { transition: color 0.3s; }
     .news-date {
       font-size: 0.65rem;
       letter-spacing: 0.15em;
@@ -275,6 +284,10 @@
   </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMNBKFV3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- ── Navigation ── -->
 <nav class="nav" id="nav">
@@ -289,12 +302,9 @@
     <li><a href="biography.html">Biography</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
-  <div style="display:flex;align-items:center;gap:16px;">
-    <a href="en/index.html" class="nav-lang">EN</a>
-    <button class="nav-toggle" aria-label="メニュー">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
+  <button class="nav-toggle" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- Mobile menu -->
@@ -304,7 +314,6 @@
   <a href="news.html">News</a>
   <a href="biography.html">Biography</a>
   <a href="contact.html">Contact</a>
-  <a href="en/index.html" style="font-size:0.9rem;color:var(--accent);margin-top:20px;">English</a>
 </div>
 
 <main>
@@ -346,7 +355,9 @@
 
 <!-- ── News Preview ── -->
 <section class="home-news">
-  <p class="section-title">Latest News</p>
+  <a href="news.html" class="section-title-link">
+    <p class="section-title">Latest News</p>
+  </a>
 
   <div class="news-list" id="news-preview">
     <!-- ★ ニュースは news.html と同じ配列から動的に生成されます ── -->
@@ -365,6 +376,7 @@
   <div class="footer-sns">
     <a href="https://www.instagram.com/iii_tsukushi_iii/" target="_blank" rel="noopener"><img src="images/instagram-logo.svg" alt="Instagram" width="24" height="24"><span>@iii_tsukushi_iii</span></a>
     <a href="https://x.com/ii_tsukushi_ii" target="_blank" rel="noopener"><img src="images/x-logo.svg" alt="X" width="24" height="24"><span>@ii_tsukushi_ii</span></a>
+    <a href="https://note.com/ii_tsukushi_ii" target="_blank" rel="noopener"><img src="images/note-logo.svg" alt="note" width="24" height="24"><span>@ii_tsukushi_ii</span></a>
   </div>
   <p class="footer-copy">© SAIZUKI TSUKUSHI All rights reserved.</p>
 </footer>
@@ -419,13 +431,16 @@
     const list = document.getElementById('news-preview');
     NEWS_DATA.slice(0, 3).forEach(n => {
       list.innerHTML += `
-        <div class="news-item fade-in">
+        <a href="news.html" class="news-item fade-in">
           <div class="news-date">${n.date}</div>
           <div>
             <span class="news-cat">${n.category}</span>
             <div class="news-title">${n.title}</div>
           </div>
-        </div>`;
+        </a>`;
+    });
+    requestAnimationFrame(() => {
+      list.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
     });
   }
 </script>

@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KMNBKFV3');</script>
+  <!-- End Google Tag Manager -->
   <title>News | 彩月つくし SAIZUKI TSUKUSHI Official Website</title>
   <meta name="description" content="彩月つくし 最新ニュース・お知らせ一覧。舞台・メディア出演・イベント情報など。">
   <meta property="og:type" content="website">
@@ -13,9 +20,6 @@
   <meta property="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.saizuki.com/news.html">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <link rel="alternate" hreflang="ja" href="https://www.saizuki.com/news.html">
-  <link rel="alternate" hreflang="en" href="https://www.saizuki.com/en/news.html">
-  <link rel="alternate" hreflang="x-default" href="https://www.saizuki.com/news.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="theme-color" content="#0a0a0a">
@@ -91,7 +95,38 @@
       letter-spacing: 0.05em;
       line-height: 1.8;
     }
+    .news-body {
+      font-size: 0.78rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      line-height: 2;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
     .news-item[data-hidden="true"] { display: none; }
+    .news-links {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0 0;
+    }
+    .news-links li {
+      font-size: 0.78rem;
+      line-height: 1.9;
+      letter-spacing: 0.05em;
+    }
+    .news-links li::before {
+      content: "・";
+      color: var(--accent);
+      margin-right: 4px;
+    }
+    .news-links a {
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+    .news-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
 
     @media (max-width: 768px) {
       .news-wrap { padding: 60px 24px; }
@@ -101,6 +136,10 @@
   </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMNBKFV3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <nav class="nav">
   <a href="index.html" class="nav-logo">
@@ -114,12 +153,9 @@
     <li><a href="biography.html">Biography</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
-  <div style="display:flex;align-items:center;gap:16px;">
-    <a href="en/news.html" class="nav-lang">EN</a>
-    <button class="nav-toggle" aria-label="メニュー">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
+  <button class="nav-toggle" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 <div class="nav-mobile">
   <a href="index.html">Home</a>
@@ -127,7 +163,6 @@
   <a href="news.html">News</a>
   <a href="biography.html">Biography</a>
   <a href="contact.html">Contact</a>
-  <a href="en/news.html" style="font-size:0.9rem;color:var(--accent);margin-top:20px;">English</a>
 </div>
 
 <main>
@@ -153,6 +188,7 @@
   <div class="footer-sns">
     <a href="https://www.instagram.com/iii_tsukushi_iii/" target="_blank" rel="noopener"><img src="images/instagram-logo.svg" alt="Instagram" width="24" height="24"><span>@iii_tsukushi_iii</span></a>
     <a href="https://x.com/ii_tsukushi_ii" target="_blank" rel="noopener"><img src="images/x-logo.svg" alt="X" width="24" height="24"><span>@ii_tsukushi_ii</span></a>
+    <a href="https://note.com/ii_tsukushi_ii" target="_blank" rel="noopener"><img src="images/note-logo.svg" alt="note" width="24" height="24"><span>@ii_tsukushi_ii</span></a>
   </div>
   <p class="footer-copy">© SAIZUKI TSUKUSHI All rights reserved.</p>
 </footer>
@@ -166,13 +202,22 @@
     const el = document.createElement('div');
     el.className = 'news-item fade-in';
     el.dataset.category = n.category;
+    const linksHtml = n.links && n.links.length
+      ? `<ul class="news-links">${n.links.map(l => `<li><a href="${l.url}" target="_blank" rel="noopener">${l.name}</a></li>`).join('')}</ul>`
+      : '';
+    const bodyHtml = n.body ? `<div class="news-body">${n.body}</div>` : '';
     el.innerHTML = `
       <div class="news-date">${n.date}</div>
       <div>
         <span class="news-cat">${n.category}</span>
         <div class="news-title">${n.title}</div>
+        ${bodyHtml}
+        ${linksHtml}
       </div>`;
     container.appendChild(el);
+  });
+  requestAnimationFrame(() => {
+    container.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
   });
 
   /* ── Filter ── */
